@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<style>
+.box{
+    width:150px;
+    height:100px;
+    background:blue;
+    color:white;
+    text-align:center;
+    line-height:100px;
+    position:relative;
+}
+</style>
+</head>
+<body>
+
+<div class="box">jQuery</div><br>
+
+<button id="move">Move</button>
+<button id="stop">Stop</button>
+
+<script>
+$(function(){
+
+    $("#move").click(function(){
+        $(".box").animate({left:"300px"},3000);
+    });
+
+    $("#stop").click(function(){
+        $(".box").stop();
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial;
+            background:#edeaea;
+        }
+
+        table{
+            margin:auto;
+            border-collapse:collapse;
+        }
+
+        td{
+            width:80px;
+            height:80px;
+            border:2px solid black;
+            text-align:center;
+            font-size:40px;
+            cursor:pointer;
+        }
+
+        button{
+            margin-top:20px;
+            padding:10px 20px;
+            font-size:18px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Tic Tac Toe Game</h2>
+
+<table>
+    <tr>
+        <td class="box"></td>
+        <td class="box"></td>
+        <td class="box"></td>
+    </tr>
+
+    <tr>
+        <td class="box"></td>
+        <td class="box"></td>
+        <td class="box"></td>
+    </tr>
+
+    <tr>
+        <td class="box"></td>
+        <td class="box"></td>
+        <td class="box"></td>
+    </tr>
+</table>
+
+<br>
+
+<button id="reset">Reset Game</button>
+
+<script>
+
+let turn="X";
+let game=true;
+
+const win=[
+[0,1,2],[3,4,5],[6,7,8],
+[0,3,6],[1,4,7],[2,5,8],
+[0,4,8],[2,4,6]
+];
+
+$(".box").click(function(){
+
+    if($(this).text()=="" && game){
+
+        $(this).text(turn);
+
+        for(let i=0;i<win.length;i++){
+
+            let a=$(".box").eq(win[i][0]).text();
+            let b=$(".box").eq(win[i][1]).text();
+            let c=$(".box").eq(win[i][2]).text();
+
+            if(a!="" && a==b && b==c){
+                alert(" Player "+a+" Wins!");
+                game=false;
+                return;
+            }
+        }
+
+        let draw=true;
+
+        $(".box").each(function(){
+            if($(this).text()==""){
+                draw=false;
+            }
+        });
+
+        if(draw){
+            alert(" Match Draw!");
+            game=false;
+            return;
+        }
+
+        turn=(turn=="X")?"O":"X";
+    }
+
+});
+
+$("#reset").click(function(){
+
+    $(".box").text("");
+
+    turn="X";
+    game=true;
+
+});
+
+</script>
+
+</body>
+</html>

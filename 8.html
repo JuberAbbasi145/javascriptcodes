@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array and Object Example</title>
+</head>
+<body>
+    <script>
+
+        let a = Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+        document.write("<h3>Array Elements</h3>");
+        document.write(a);
+        document.write("<br><br>");
+
+        document.write("Value at index 6: " + a[6]);
+        document.write("<br><br>");
+
+        document.write("Values in the Array:<br>");
+        for (let index = 0; index < a.length; index++) {
+            document.write(a[index] + "<br>");
+        }
+
+         document.write("<hr>");
+        let x = {
+            Name: "Rishabh Yadav",
+            email: "yadavrishabh0025@gmail.com",
+            id: 51
+        };
+        document.write("<h3>Object Details</h3>");
+        document.write("Name: " + x.Name + "<br>");
+        document.write("Email: " + x.email + "<br>");
+        document.write("ID: " + x.id + "<br>");
+        document.write("<hr>");
+        console.log("Array:", a);
+        console.log("Object:", x);
+    </script>
+</body>
+</html>

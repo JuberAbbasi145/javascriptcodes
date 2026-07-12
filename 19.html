@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Descendant Selector</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        .box{
+            border:2px solid black;
+            padding:20px;
+            width:300px;
+            margin:auto;
+        }
+
+        .color{
+            color:red;
+            font-size:25px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Welcome</h2>
+    <p>This is a paragraph.</p>
+</div>
+
+<br>
+
+<button>Change Paragraph</button>
+
+<script>
+$(function(){
+
+    $("button").click(function(){
+        $(".box p").addClass("color");
+    });
+
+});
+</script>
+
+</body>
+</html>

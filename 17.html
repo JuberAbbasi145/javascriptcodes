@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<div class="box" style="width:150px;height:100px;background:blue;color:white;text-align:center;line-height:100px;">
+    jQuery
+</div>
+<br>
+
+<button id="hide">Hide</button>
+<button id="show">Show</button>
+
+<script>
+$(function(){
+    $("#hide").click(()=>$(".box").hide(1000,()=>alert("Hidden!")));
+    $("#show").click(()=>$(".box").show(1000,()=>alert("Shown!")));
+});
+</script>
+
+</body>
+</html>

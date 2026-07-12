@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Colorful Stopwatch</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<style>
+body{
+    background:#6c63ff;
+    font-family:Arial;
+    text-align:center;
+    color:white;
+    margin-top:80px;
+}
+
+.box{
+    width:350px;
+    margin:auto;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:15px;
+}
+
+h2{
+    color:#6c63ff;
+}
+
+#sw{
+    font-size:40px;
+    color:red;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+}
+
+#st{background:green;}
+#sp{background:red;}
+#rs{background:orange;}
+#lap{background:blue;}
+
+#laps{
+    margin-top:20px;
+    color:#333;
+    font-size:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2> STOPWATCH</h2>
+
+<div id="sw">00 : 00 : 00</div>
+
+<button id="st">Start</button>
+<button id="sp">Stop</button>
+<button id="rs">Reset</button>
+<button id="lap">Lap</button>
+
+<div id="laps"></div>
+
+</div>
+
+<script>
+
+let hh=0, mm=0, ss=0, timer;
+
+function updatesw(){
+
+    ss++;
+
+    if(ss==60){
+        ss=0;
+        mm++;
+    }
+
+    if(mm==60){
+        mm=0;
+        hh++;
+    }
+
+    $("#sw").text(
+        String(hh).padStart(2,"0")+" : "+
+        String(mm).padStart(2,"0")+" : "+
+        String(ss).padStart(2,"0")
+    );
+}
+
+$("#st").click(function(){
+    clearInterval(timer);
+    timer=setInterval(updatesw,1000);
+});
+
+$("#sp").click(function(){
+    clearInterval(timer);
+});
+
+$("#rs").click(function(){
+    clearInterval(timer);
+    hh=mm=ss=0;
+    $("#sw").text("00 : 00 : 00");
+    $("#laps").html("");
+});
+
+$("#lap").click(function(){
+    $("#laps").append("<div>"+$("#sw").text()+"</div>");
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Clock</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<h2 id="time"></h2>
+<h3 id="day"></h3>
+<h3 id="date"></h3>
+
+<script>
+$(function(){
+
+function clock(){
+
+let d=new Date(),
+day=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+$("#time").text(d.toLocaleTimeString());
+$("#day").text(day[d.getDay()]);
+$("#date").text(d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear());
+
+}
+
+clock();
+setInterval(clock,1000);
+
+});
+</script>
+
+</body>
+</html>

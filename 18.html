@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>addClass & removeClass</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        .box{
+            width:200px;
+            height:100px;
+            background:skyblue;
+            text-align:center;
+            line-height:100px;
+            margin:auto;
+        }
+
+        .new{
+            background:red;
+            color:white;
+            border-radius:20px;
+            font-size:25px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">jQuery</div>
+<br>
+
+<button class="add">Add Class</button>
+<button class="remove">Remove Class</button>
+
+<script>
+$(function(){
+
+    $(".add").click(function(){
+        $(".box").addClass("new");
+    });
+
+    $(".remove").click(function(){
+        $(".box").removeClass("new");
+    });
+
+});
+</script>
+
+</body>
+</html>

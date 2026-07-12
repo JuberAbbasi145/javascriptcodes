@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz App</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#4facfe;
+        }
+
+        .box{
+            width:500px;
+            margin:80px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+            color:#0077cc;
+        }
+
+        h3{
+            color:#333;
+        }
+
+        input{
+            margin:10px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#0077cc;
+            color:white;
+            border:none;
+            font-size:18px;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background:#005fa3;
+        }
+
+        #result{
+            text-align:center;
+            color:red;
+            font-size:22px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>📝 JavaScript Quiz App</h2>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<br>
+
+<button onclick="nextQuestion()">Next</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+let questions=[
+
+{
+q:"1. Which language is used to create web pages?",
+o:["Java","HTML","Python","C++"],
+a:"HTML"
+},
+
+{
+q:"2. Which CSS property changes the background color?",
+o:["color","background-color","font-size","border"],
+a:"background-color"
+},
+
+{
+q:"3. Which JavaScript function displays a popup message?",
+o:["print()","alert()","show()","display()"],
+a:"alert()"
+},
+
+{
+q:"4. Which jQuery method hides an element?",
+o:["hide()","show()","remove()","append()"],
+a:"hide()"
+},
+
+{
+q:"5. Which jQuery method shows a hidden element?",
+o:["display()","show()","visible()","append()"],
+a:"show()"
+},
+
+{
+q:"6. Which HTML tag is used to create a button?",
+o:["<btn>","<button>","<click>","<inputbutton>"],
+a:"<button>"
+},
+
+{
+q:"7. Which HTTP method is used to send data to the server?",
+o:["GET","POST","DELETE","PUT"],
+a:"POST"
+},
+
+{
+q:"8. What does CSS stand for?",
+o:["Creative Style Sheets","Cascading Style Sheets","Computer Style Sheets","Colorful Style Sheets"],
+a:"Cascading Style Sheets"
+},
+
+{
+q:"9. Which company developed JavaScript?",
+o:["Microsoft","Google","Netscape","Oracle"],
+a:"Netscape"
+},
+
+{
+q:"10. Which symbol is used for single-line comments in JavaScript?",
+o:["<!-- -->","//","#","**"],
+a:"//"
+}
+
+];
+
+let i=0;
+let score=0;
+
+function loadQuestion(){
+
+    document.getElementById("question").innerHTML=questions[i].q;
+
+    let txt="";
+
+    for(let j=0;j<4;j++){
+
+        txt += "<input type='radio' name='ans' value='"+questions[i].o[j]+"'> "
+        + questions[i].o[j] + "<br>";
+
+    }
+
+    document.getElementById("options").innerHTML=txt;
+
+}
+
+function nextQuestion(){
+
+    let ans=document.querySelector('input[name="ans"]:checked');
+
+    if(ans==null){
+        alert("Please select an answer!");
+        return;
+    }
+
+    if(ans.value==questions[i].a){
+        score++;
+    }
+
+    i++;
+
+    if(i<questions.length){
+
+        loadQuestion();
+
+    }
+
+    else{
+
+        document.getElementById("question").innerHTML="";
+        document.getElementById("options").innerHTML="";
+        document.querySelector("button").style.display="none";
+
+        document.getElementById("result").innerHTML=
+        "🎉 Quiz Completed!<br><br>Your Score : "+score+" / "+questions.length;
+
+    }
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
